@@ -1543,3 +1543,25 @@ lovable-badge,
   color: hsl(var(--destructive));
   border-color: hsl(var(--destructive) / 0.65);
 }
+
+
+/* Saldo negativo: correção de contraste para o botão ghost do saldo. */
+.balance-panel.balance-negative-pulse,
+.balance-panel.balance-negative-pulse:hover,
+.balance-panel.balance-negative-pulse:focus,
+.balance-panel.balance-negative-pulse:focus-visible,
+.balance-panel.balance-negative-pulse:active {
+  background: #7f1d1d !important;
+  background-color: #7f1d1d !important;
+  color: #ffffff !important;
+  border: 2px solid #ef4444 !important;
+  box-shadow: 0 0 0 1px rgba(239,68,68,.45), 0 0 18px rgba(239,68,68,.35) !important;
+}
+.balance-panel.balance-negative-pulse .balance-value,
+.balance-panel.balance-negative-pulse .balance-copy,
+.balance-panel.balance-negative-pulse .balance-copy p,
+.balance-panel.balance-negative-pulse .balance-icon,
+.balance-panel.balance-negative-pulse .balance-icon svg {
+  color: #ffffff !important;
+  border-color: #fca5a5 !important;
+}
