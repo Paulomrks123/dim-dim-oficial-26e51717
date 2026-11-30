@@ -1527,3 +1527,19 @@ lovable-badge,
 @media (prefers-reduced-motion: reduce) {
   .balance-negative-pulse { animation: none; background-color: hsl(var(--destructive) / 0.18); border-color: hsl(var(--destructive)); }
 }
+
+/* Saldo negativo: o painel inteiro assume o estado vermelho, inclusive no hover. */
+.balance-panel.balance-negative-pulse,
+.balance-panel.balance-negative-pulse:hover,
+.balance-panel.balance-negative-pulse:focus-visible {
+  color: hsl(var(--destructive));
+  background: hsl(var(--destructive) / 0.14);
+  border-color: hsl(var(--destructive));
+}
+.balance-panel.balance-negative-pulse .balance-value,
+.balance-panel.balance-negative-pulse .balance-copy,
+.balance-panel.balance-negative-pulse .balance-copy p,
+.balance-panel.balance-negative-pulse .balance-icon {
+  color: hsl(var(--destructive));
+  border-color: hsl(var(--destructive) / 0.65);
+}
