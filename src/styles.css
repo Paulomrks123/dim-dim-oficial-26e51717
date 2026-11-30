@@ -1514,3 +1514,16 @@ lovable-badge,
   .image-login-actions { gap: 16px; }
   .image-login-floor { height: 110px; }
 }
+
+
+/* Pisca suavemente em vermelho quando o saldo mensal fica negativo. */
+@keyframes balance-negative-blink {
+  0%, 100% { background-color: hsl(var(--destructive) / 0.10); border-color: hsl(var(--destructive)); box-shadow: 0 0 0 1px hsl(var(--destructive) / 0.25), 0 0 12px hsl(var(--destructive) / 0.18); }
+  50% { background-color: hsl(var(--destructive) / 0.24); border-color: hsl(var(--destructive)); box-shadow: 0 0 0 2px hsl(var(--destructive) / 0.38), 0 0 22px hsl(var(--destructive) / 0.34); }
+}
+.balance-negative-pulse {
+  animation: balance-negative-blink 1.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .balance-negative-pulse { animation: none; background-color: hsl(var(--destructive) / 0.18); border-color: hsl(var(--destructive)); }
+}
