@@ -1,11 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Fragment, useState } from "react";
-import { AlertTriangle, ChevronDown, Pencil, Plus, TrendingDown, TrendingUp, Wallet } from "lucide-react";
+import { Fragment, useRef, useState } from "react";
+import { AlertTriangle, ArrowUpRight, Pencil, Plus, TrendingDown, TrendingUp, Wallet } from "lucide-react";
 import { Cell, Pie, PieChart, ResponsiveContainer } from "recharts";
 import { toast } from "sonner";
 import { AppShell } from "@/components/AppShell";
 import { TransactionDialog } from "@/components/TransactionDialog";
-import { TransactionList } from "@/components/TransactionList";
 import { useDetails } from "@/components/DetailsDialog";
 import { brl, monthKey, MONTHS, setState, totals, useStore, type Category } from "@/lib/store";
 import { useCountUp } from "@/hooks/use-count-up";
@@ -127,7 +126,16 @@ function Body({ onAddTransaction }: { onAddTransaction: (type: "income" | "expen
   const [size, setSize] = useState({ w: 0, h: 0 });
   const now = new Date();
   const [mk, setMk] = useState(monthKey(now));
-  const [expanded, setExpanded] = useState<string | null>(null);
+  const monthSelectorRef = useRef<HTMLDivElement>(null);
+  const selectMonth = (key: string, revealPanel = false) => {
+    setMk(key);
+    if (revealPanel) {
+      monthSelectorRef.current?.scrollIntoView({
+        block: "start",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      });
+    }
+  };
   const monthTx = transactions.filter((t) => monthKey(t.date) === mk);
   const recentMonthTx = [...monthTx].sort((a, b) => b.date.localeCompare(a.date));
   const m = totals(monthTx);
@@ -170,12 +178,12 @@ function Body({ onAddTransaction }: { onAddTransaction: (type: "income" | "expen
   return (
     <div className="dashboard-composition mx-auto space-y-4">
         {/* Month pills */}
-        <div className="month-selector grid grid-cols-3 gap-2">
+        <div ref={monthSelectorRef} className="month-selector grid grid-cols-3 gap-2">
           {pills.map((k) => {
             const b = totals(transactions.filter((t) => monthKey(t.date) === k)).balance;
             const active = k === mk;
             return (
-              <Button variant="ghost" key={k} aria-pressed={active} onClick={() => setMk(k)}
+              <Button variant="ghost" key={k} aria-pressed={active} onClick={() => selectMonth(k)}
                 data-tone={b < 0 ? "negative" : k === monthKey(now) ? "current" : "previous"}
                 className={`month-tone month-tab block h-auto min-w-0 rounded-lg border py-2 text-center ${active ? "month-active" : ""}`}>
                 <p className="text-xs">{short(k)}</p>
@@ -288,14 +296,13 @@ function Body({ onAddTransaction }: { onAddTransaction: (type: "income" | "expen
               const list = transactions.filter((t) => monthKey(t.date) === k);
               const b = totals(list).balance;
               return (
-                <div key={k} data-tone={b < 0 ? "negative" : "previous"} className="month-tone history-month rounded-2xl border">
-                  <Button variant="ghost" aria-expanded={expanded === k} onClick={() => setExpanded(expanded === k ? null : k)} className="history-month-toggle flex h-auto w-full justify-start whitespace-normal gap-3 rounded-2xl px-3 py-2 text-left">
+                <div key={k} data-tone={b < 0 ? "negative" : "previous"} className={`month-tone history-month rounded-2xl border ${mk === k ? "month-active" : ""}`}>
+                  <Button variant="ghost" aria-pressed={mk === k} onClick={() => selectMonth(k, true)} className="history-month-toggle flex h-auto w-full justify-start whitespace-normal gap-3 rounded-2xl px-3 py-2 text-left">
                     <Wallet className="h-4 w-4 shrink-0" />
                     <div className="min-w-0 flex-1"><p className="text-sm font-medium">{fullMonth(k)}</p><p className="text-[10px] text-muted-foreground">{list.length} transações</p></div>
                     <div className="shrink-0 text-right"><p className="history-month-balance whitespace-nowrap text-sm tabular-nums">{b >= 0 ? "+" : "-"}{brl(Math.abs(b))}</p><p className="text-[10px] text-muted-foreground">saldo</p></div>
-                    <ChevronDown className={`h-4 w-4 shrink-0 transition-transform ${expanded === k ? "rotate-180" : ""}`} />
+                    <ArrowUpRight className="h-4 w-4 shrink-0" />
                   </Button>
-                  {expanded === k && <div className="px-3 pb-2"><TransactionList items={list} /></div>}
                 </div>
               );
             })}
