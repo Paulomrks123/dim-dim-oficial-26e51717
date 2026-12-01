@@ -1,16 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { Plus, Download } from "lucide-react";
-import { toast } from "sonner";
+import { Plus } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { TransactionDialog } from "@/components/TransactionDialog";
 import { TransactionList } from "@/components/TransactionList";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PdfExport } from "@/components/PdfExport";
-import { getState, useStore } from "@/lib/store";
-import { createFinancialCsv } from "@/lib/financial-csv";
-import { deliverFile } from "@/lib/download";
+import { CsvExport } from "@/components/CsvExport";
+import { useStore } from "@/lib/store";
 
 export const Route = createFileRoute("/transacoes")({
   head: () => ({ meta: [
@@ -39,17 +37,11 @@ function Page() {
     );
   }, [transactions, q, type]);
 
-  const exportCsv = () => {
-    const { name, transactions: tx, categories: cats, goals } = getState();
-    void deliverFile(createFinancialCsv({ name, transactions: tx, categories: cats, goals }), `meu-dim-dim-${new Date().toISOString().slice(0, 10)}.csv`)
-      .then(() => toast.success("Planilha exportada")).catch(() => toast.error("Não foi possível exportar."));
-  };
-
   return (
     <AppShell title="Transações" subtitle={`${list.length} transações encontradas`}>
       <div className="ledger-section">
         <div className="mb-3 flex flex-wrap justify-end gap-2">
-          <Button variant="outline" onClick={exportCsv}><Download className="h-4 w-4" />Exportar</Button>
+          <CsvExport className="gap-2" />
           <PdfExport />
           <Button onClick={() => setOpen(true)} className="bg-gradient-primary text-primary-foreground shadow-glow"><Plus className="h-4 w-4" />Nova transação</Button>
         </div>

@@ -4,9 +4,11 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useCloudSync } from "./CloudSync";
-import { getState } from "@/lib/store";
+import { ReportMonthSelect } from "./ReportMonthSelect";
+import { getState, monthKey } from "@/lib/store";
 import { deliverFile } from "@/lib/download";
 import { defaultPdfOptions, type PdfOptions } from "@/lib/pdf-options";
+import { reportMonthSlug } from "@/lib/report-month";
 
 const CHOICES: { key: keyof PdfOptions; label: string; options: { value: string; label: string }[] }[] = [
   { key: "textSize", label: "Tamanho do texto", options: [{ value: "normal", label: "Normal" }, { value: "large", label: "Grande" }, { value: "xlarge", label: "Extra grande" }] },
@@ -20,27 +22,30 @@ export function PdfExport() {
   const [busy, setBusy] = useState(false);
   const [blob, setBlob] = useState<Blob | null>(null);
   const [filename, setFilename] = useState("");
+  const [month, setMonth] = useState(monthKey(new Date()));
   const [opts, setOpts] = useState<PdfOptions>(defaultPdfOptions);
   const ready = status === "saved" && !!session;
   const choose = (key: keyof PdfOptions, value: string) => { setOpts((o) => ({ ...o, [key]: value })); setBlob(null); };
+  const chooseMonth = (value: string) => { setMonth(value); setBlob(null); };
   const prepare = async () => {
     if (!ready) return;
     setBusy(true); setBlob(null);
     const { name, transactions, categories, goals } = getState();
     try {
       const { createFinancialPdf } = await import("@/lib/financial-pdf");
-      setBlob(await createFinancialPdf({ name, transactions: [...transactions], categories: [...categories], goals: [...goals] }, opts));
-      setFilename(`${new Date().toLocaleDateString("pt-BR", { month: "long", year: "numeric" }).replace(" de ", " ")}.pdf`);
+      setBlob(await createFinancialPdf({ name, transactions: [...transactions], categories: [...categories], goals: [...goals] }, { ...opts, month }));
+      setFilename(`meu-dim-dim-${reportMonthSlug(month)}.pdf`);
     } catch { toast.error("Não foi possível preparar o PDF. Tente novamente."); }
     finally { setBusy(false); }
   };
   return <>
-    <Button variant="outline" onClick={() => { setBlob(null); setOpen(true); }} disabled={!ready} title={status === "saved" ? "Exportar relatório completo" : "Aguarde seus dados serem salvos na nuvem"}>
+    <Button variant="outline" onClick={() => { setBlob(null); setOpen(true); }} disabled={!ready} title={status === "saved" ? "Exportar relatório de um mês" : "Aguarde seus dados serem salvos na nuvem"}>
       <FileText className="h-4 w-4" />Exportar PDF
     </Button>
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="glass-card max-h-[90dvh] overflow-y-auto border-border" aria-describedby={undefined}>
         <DialogHeader><DialogTitle>Relatório financeiro em PDF</DialogTitle></DialogHeader>
+        <ReportMonthSelect id="pdf-report-month" value={month} onChange={chooseMonth} />
         <div className="space-y-4">
           {CHOICES.map((c) => (
             <div key={c.key} role="radiogroup" aria-label={c.label}>

@@ -29,14 +29,14 @@ async function font(path: string) {
   return btoa(text);
 }
 
-export async function createFinancialPdf(state: ReportState, options: PdfOptions = defaultPdfOptions): Promise<Blob> {
+export async function createFinancialPdf(state: ReportState, options: PdfOptions & { month?: string } = defaultPdfOptions): Promise<Blob> {
   const [regular, bold] = await Promise.all([font("/fonts/report-regular.ttf"), font("/fonts/report-bold.ttf")]);
   const pdf = new jsPDF({ unit: "pt", format: "a4", orientation: options.orientation, compress: true });
   pdf.addFileToVFS("Report.ttf", regular); pdf.addFont("Report.ttf", "Report", "normal");
   pdf.addFileToVFS("ReportBold.ttf", bold); pdf.addFont("ReportBold.ttf", "Report", "bold");
   pdf.setProperties({ title: "Meu Dim Dim — Planilha financeira", author: "Meu Dim Dim", subject: "Gastos por categoria, receitas, limites e metas" });
   const T = THEMES[options.contrast], k = SCALE[options.textSize];
-  const { months, blocks, goals } = buildReport(state, { individualTransactions: true });
+  const { months, blocks, goals } = buildReport(state, { individualTransactions: true, ...(options.month ? { month: options.month } : {}) });
   const W = pdf.internal.pageSize.getWidth(), H = pdf.internal.pageSize.getHeight();
   const M = Math.round(24 * k), rowH = Math.round(32 * k), pad = Math.round(8 * k);
   const labelW = Math.round((W - M * 2) * (months.length === 1 ? 0.62 : 0.46));

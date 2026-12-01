@@ -11,8 +11,9 @@ export const money = (v: number) => v ? brl(v).replace(/\u00a0/g, " ") : "R$ -";
 export const reportItemDate = (date: string) => `${date.slice(8, 10)}/${date.slice(5, 7)}`;
 
 /** Spreadsheet model shared by the PDF and CSV exports: income, one block per category, summary. */
-export function buildReport(state: ReportState, options: { individualTransactions?: boolean } = {}) {
-  const months = [...new Set(state.transactions.map((t) => monthKey(t.date)))].sort().slice(-3);
+export function buildReport(state: ReportState, options: { individualTransactions?: boolean; month?: string } = {}) {
+  const transactions = options.month ? state.transactions.filter((t) => monthKey(t.date) === options.month) : state.transactions;
+  const months = options.month ? [options.month] : [...new Set(transactions.map((t) => monthKey(t.date)))].sort().slice(-3);
   if (!months.length) months.push(monthKey(new Date().toISOString().slice(0, 10)));
   const zero = () => months.map(() => 0);
   const rowsFor = (items: State["transactions"]) => {
@@ -35,12 +36,12 @@ export function buildReport(state: ReportState, options: { individualTransaction
   };
   const totalOf = (rows: ReportRow[]) => months.map((_, i) => rows.reduce((a, r) => a + (r.values[i] ?? 0), 0));
   const blocks: ReportBlock[] = [];
-  const incomeRows = rowsFor(state.transactions.filter((t) => t.type === "income"));
+  const incomeRows = rowsFor(transactions.filter((t) => t.type === "income"));
   const income = totalOf(incomeRows);
   blocks.push({ title: "RECEITAS", note: "Valores recebidos no mês", tone: "#0ea5b7", rows: incomeRows, total: income, extra: [] });
   const expense = zero();
-  const groups = state.categories.map((c) => ({ name: c.name, limit: c.limit ?? 0, tone: color(c.color), items: state.transactions.filter((t) => t.type === "expense" && t.categoryId === c.id) }));
-  const orphan = state.transactions.filter((t) => t.type === "expense" && !state.categories.some((c) => c.id === t.categoryId));
+  const groups = state.categories.map((c) => ({ name: c.name, limit: c.limit ?? 0, tone: color(c.color), items: transactions.filter((t) => t.type === "expense" && t.categoryId === c.id) }));
+  const orphan = transactions.filter((t) => t.type === "expense" && !state.categories.some((c) => c.id === t.categoryId));
   if (orphan.length) groups.push({ name: "Sem categoria", limit: 0, tone: "#6b7280", items: orphan });
   groups.sort((a, b) => b.items.reduce((s, t) => s + t.amount, 0) - a.items.reduce((s, t) => s + t.amount, 0));
   for (const g of groups) {

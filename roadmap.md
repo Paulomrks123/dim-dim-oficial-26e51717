@@ -8,6 +8,8 @@
 - [x] Validar navegação, detalhes, formulário, exportação e telas pequenas com conta de teste.
 
 # Exportação PDF
+- [x] Adicionar escolha de mês ao PDF e CSV e exportar somente os lançamentos e totais desse mês.
+- [x] Conferir downloads mensais, conteúdo e leiaute no celular e computador.
 - [x] Mostrar dia/mês cadastrado antes da descrição e valor de cada item do PDF (17/11), sem agrupar datas diferentes.
 - [x] Ampliar descrições completas, reduzir a coluna de valores e usar Normal/Alto/Retrato como opções principais.
 - [x] Manter cabeçalhos apenas no início do PDF e usar mês e ano no nome do download.

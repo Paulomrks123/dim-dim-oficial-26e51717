@@ -2,8 +2,8 @@ import { monthLabel } from "./store";
 import { buildReport, money, type ReportState } from "./report-data";
 
 /** CSV with the same spreadsheet layout as the PDF (Excel pt-BR: ';' separator, BOM). */
-export function createFinancialCsv(state: ReportState): Blob {
-  const { months, blocks, goals } = buildReport(state);
+export function createFinancialCsv(state: ReportState, month?: string): Blob {
+  const { months, blocks, goals } = buildReport(state, month ? { month } : {});
   const head = months.map((m) => `${monthLabel(m).slice(0, 3).toUpperCase()}/${m.slice(0, 4)}`);
   const rows: string[][] = [["PLANILHA FINANCEIRA — MEU DIM DIM"], [`Emitido em ${new Date().toLocaleDateString("pt-BR")}`], [], ["Categoria", "Item", ...head]];
   for (const b of blocks) {
