@@ -74,6 +74,7 @@
   --destructive-foreground: oklch(0.985 0 0);
   --success: var(--primary);
   --month-previous: #3A43D6;
+  --month-negative: #4A1020;
   --warning: oklch(0.8 0.16 75);
   --surface: oklch(0.225 0.009 170);
   --limit-track: oklch(0.27 0.005 260);
@@ -311,7 +312,7 @@ button, a, input, select, [tabindex="0"] { -webkit-tap-highlight-color: transpar
 .month-tab { padding-block: 5px; transition: border-color .25s, background .25s; }
 .month-tone[data-tone="previous"] { --month-tone: var(--month-previous); }
 .month-tone[data-tone="current"] { --month-tone: var(--success); }
-.month-tone[data-tone="negative"] { --month-tone: var(--destructive); }
+.month-tone[data-tone="negative"] { --month-tone: var(--month-negative); }
 .month-tone[data-tone] {
   --month-tone-text: var(--month-tone);
   --month-tone-fill: 14%;
@@ -323,6 +324,12 @@ button, a, input, select, [tabindex="0"] { -webkit-tap-highlight-color: transpar
   --month-tone-text: color-mix(in oklab, var(--month-previous) 25%, var(--foreground));
   --month-tone-fill: 55%;
   border-color: var(--month-previous);
+}
+.month-tone[data-tone="negative"] {
+  --month-tone-text: color-mix(in oklab, var(--month-negative) 25%, var(--foreground));
+  --month-tone-fill: 55%;
+  border-color: var(--month-negative);
+  background: var(--month-negative);
 }
 .month-tab[data-tone]:hover {
   color: var(--month-tone-text);
