@@ -179,7 +179,7 @@ function Body({ onAddTransaction }: { onAddTransaction: (type: "income" | "expen
                 data-tone={b < 0 ? "negative" : k === monthKey(now) ? "current" : "previous"}
                 className={`month-tone month-tab block h-auto min-w-0 rounded-lg border py-2 text-center ${active ? "month-active" : ""}`}>
                 <p className="text-xs">{short(k)}</p>
-                <p className="text-xs">{b ? Math.round(b).toLocaleString("pt-BR") : "—"}</p>
+                <p className="text-sm font-semibold tabular-nums"><FitAmount text={b ? Math.round(b).toLocaleString("pt-BR") : "—"} /></p>
                 <span className="month-tab-dot mx-auto mt-0.5 block h-1 w-1 rounded-full" />
               </Button>
             );
