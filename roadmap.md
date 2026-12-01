@@ -8,6 +8,7 @@
 - [x] Validar navegação, detalhes, formulário, exportação e telas pequenas com conta de teste.
 
 # Exportação PDF
+- [x] Colocar o Resumo após o gráfico, no final do PDF e CSV, e usar apenas mês e ano no nome do PDF.
 - [x] Aplicar o visual escuro e as cores das referências somente ao Resumo e ao Receita x Categorias no fim do PDF.
 - [x] Levar o resumo e os dados do gráfico para o fim do CSV e melhorar o contraste das demais páginas do PDF.
 - [x] Adicionar escolha de mês ao PDF e CSV e exportar somente os lançamentos e totais desse mês.

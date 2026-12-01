@@ -148,44 +148,9 @@ export async function createFinancialPdf(state: ReportState, options: PdfOptions
     }
   }
 
-  // O resumo e o gráfico formam a seção final escura, sem alterar as tabelas anteriores.
+  // O gráfico precede o resumo, que encerra o documento em uma página escura.
   if (summary) {
     startDarkPage();
-    const summaryTitleSize = sizeFor("RESUMO", W - M * 2, fs(24), "bold");
-    pdf.setFont("Report", "bold"); pdf.setFontSize(summaryTitleSize);
-    const noteRoom = W - M * 2 - pdf.getTextWidth("RESUMO") - 20 * k;
-    const stackedNote = noteRoom < fs(15) * 10;
-    txt("RESUMO", M, y + fs(22), summaryTitleSize, DARK.cyan, "bold");
-    if (stackedNote) {
-      txt(summary.note, M, y + fs(22) + fs(24), sizeFor(summary.note, W - M * 2, fs(16), "normal"), DARK.muted);
-      y += fs(58) + 8 * k;
-    } else {
-      txt(summary.note, W - M, y + fs(20), sizeFor(summary.note, noteRoom, fs(16), "normal"), DARK.muted, "normal", "right");
-      y += fs(34) + 8 * k;
-    }
-    pdf.setFillColor(DARK.cyan); pdf.rect(M, y, W - M * 2, Math.max(2, 2 * k), "F");
-    y += 10 * k;
-    const income = summary.rows.find((r) => r.label === "Receitas")?.values ?? months.map(() => 0);
-    const expense = summary.rows.find((r) => r.label === "Despesas")?.values ?? months.map(() => 0);
-    const balance = summary.extra.find((e) => e.label === "SALDO")?.values ?? months.map(() => money(0));
-    const spentPct = summary.extra.find((e) => e.label === "% Gasto da Receita")?.values ?? months.map(() => "0%");
-    const summaryRow = (label: string, values: string[], tone: string, negative: boolean[] = []) => {
-      if (y + rowH > H - footerRoom) startDarkPage();
-      darkCell(tableX, y, labelW);
-      const align = label === "SALDO" ? "right" : "left";
-      txt(label, align === "right" ? tableX + labelW - pad : tableX + pad, y + base, sizeFor(label, labelW - pad * 2, fs(15), "bold"), DARK.text, "bold", align);
-      months.forEach((_, i) => {
-        const isNegative = negative[i] ?? false;
-        darkCell(colX + colW * i, y, colW, isNegative ? DARK.danger : DARK.panel);
-        value(values[i] ?? "", colX + colW * i, y, "bold", "right", isNegative ? DARK.text : tone);
-      });
-      y += rowH;
-    };
-    summaryRow("Receitas", income.map(money), DARK.income);
-    summaryRow("Despesas", expense.map(money), DARK.expense);
-    summaryRow("SALDO", balance, DARK.income, months.map((_, i) => (income[i] ?? 0) - (expense[i] ?? 0) < 0));
-    summaryRow("% Gasto da Receita", spentPct, DARK.expense);
-
     const mk = months[months.length - 1] ?? "";
     const d = incomeShare(state.transactions, state.categories, mk);
     const barH = 12 * k, gap = 8 * k, lineH = fs(15) * 1.2;
@@ -226,6 +191,42 @@ export async function createFinancialPdf(state: ReportState, options: PdfOptions
     };
     sum("Total gasto", `${money(d.spent)} · ${d.spentPct}%`, d.spentPct > 100 ? DARK.expense : DARK.text);
     sum("Sobra", money(d.left), d.left < 0 ? DARK.text : DARK.income, d.left < 0);
+
+    startDarkPage();
+    const summaryTitleSize = sizeFor("RESUMO", W - M * 2, fs(24), "bold");
+    pdf.setFont("Report", "bold"); pdf.setFontSize(summaryTitleSize);
+    const noteRoom = W - M * 2 - pdf.getTextWidth("RESUMO") - 20 * k;
+    const stackedNote = noteRoom < fs(15) * 10;
+    txt("RESUMO", M, y + fs(22), summaryTitleSize, DARK.cyan, "bold");
+    if (stackedNote) {
+      txt(summary.note, M, y + fs(22) + fs(24), sizeFor(summary.note, W - M * 2, fs(16), "normal"), DARK.muted);
+      y += fs(58) + 8 * k;
+    } else {
+      txt(summary.note, W - M, y + fs(20), sizeFor(summary.note, noteRoom, fs(16), "normal"), DARK.muted, "normal", "right");
+      y += fs(34) + 8 * k;
+    }
+    pdf.setFillColor(DARK.cyan); pdf.rect(M, y, W - M * 2, Math.max(2, 2 * k), "F");
+    y += 10 * k;
+    const income = summary.rows.find((r) => r.label === "Receitas")?.values ?? months.map(() => 0);
+    const expense = summary.rows.find((r) => r.label === "Despesas")?.values ?? months.map(() => 0);
+    const balance = summary.extra.find((e) => e.label === "SALDO")?.values ?? months.map(() => money(0));
+    const spentPct = summary.extra.find((e) => e.label === "% Gasto da Receita")?.values ?? months.map(() => "0%");
+    const summaryRow = (label: string, values: string[], tone: string, negative: boolean[] = []) => {
+      if (y + rowH > H - footerRoom) startDarkPage();
+      darkCell(tableX, y, labelW);
+      const align = label === "SALDO" ? "right" : "left";
+      txt(label, align === "right" ? tableX + labelW - pad : tableX + pad, y + base, sizeFor(label, labelW - pad * 2, fs(15), "bold"), DARK.text, "bold", align);
+      months.forEach((_, i) => {
+        const isNegative = negative[i] ?? false;
+        darkCell(colX + colW * i, y, colW, isNegative ? DARK.danger : DARK.panel);
+        value(values[i] ?? "", colX + colW * i, y, "bold", "right", isNegative ? DARK.text : tone);
+      });
+      y += rowH;
+    };
+    summaryRow("Receitas", income.map(money), DARK.income);
+    summaryRow("Despesas", expense.map(money), DARK.expense);
+    summaryRow("SALDO", balance, DARK.income, months.map((_, i) => (income[i] ?? 0) - (expense[i] ?? 0) < 0));
+    summaryRow("% Gasto da Receita", spentPct, DARK.expense);
   }
   const n = pdf.getNumberOfPages();
   for (let i = 1; i <= n; i++) {

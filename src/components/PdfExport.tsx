@@ -34,7 +34,7 @@ export function PdfExport() {
     try {
       const { createFinancialPdf } = await import("@/lib/financial-pdf");
       setBlob(await createFinancialPdf({ name, transactions: [...transactions], categories: [...categories], goals: [...goals] }, { ...opts, month }));
-      setFilename(`meu-dim-dim-${reportMonthSlug(month)}.pdf`);
+      setFilename(`${reportMonthSlug(month)}.pdf`);
     } catch { toast.error("Não foi possível preparar o PDF. Tente novamente."); }
     finally { setBusy(false); }
   };

@@ -17,13 +17,15 @@ export function createFinancialCsv(state: ReportState, month?: string): Blob {
   const summary = blocks.find((b) => b.title === "RESUMO");
   for (const b of blocks) if (b !== summary) appendBlock(b);
   if (goals.length) { rows.push(["METAS"], ["Meta", "Objetivo", "Guardado", "Progresso"], ...goals, []); }
-  if (summary) appendBlock(summary);
 
   const selectedMonth = months[months.length - 1] ?? "";
   const chart = incomeShare(state.transactions, state.categories, selectedMonth);
   rows.push(["RECEITA X CATEGORIAS"], [`${monthLabel(selectedMonth)} · Receita ${money(chart.income)}`], ["Categoria", "Valor", "% da receita"]);
   for (const row of chart.rows) rows.push([row.name, money(row.value), `${row.pct}%`]);
   rows.push(["Total gasto", money(chart.spent), `${chart.spentPct}%`], ["Sobra", money(chart.left)]);
+
+  rows.push([]);
+  if (summary) appendBlock(summary);
 
   const esc = (c: string) => `"${c.replace(/"/g, '""')}"`;
   return new Blob(["\ufeff" + rows.map((r) => r.map(esc).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" });
