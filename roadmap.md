@@ -1,4 +1,5 @@
 # Transformação cinematográfica
+- [x] Aplicar as cores mensais aos cartões de Meses Anteriores e conferir sua expansão no celular.
 - [x] Conferir o erro informado e as cores dos cartões mensais do topo: negativo vermelho, anteriores azul e atual verde.
 - [x] Renovar identidade, entrada, navegação, painel e páginas internas sem alterar dados ou regras financeiras.
 - [x] Implementar superfícies, botões, animações, parallax multicamadas e movimento reduzido.

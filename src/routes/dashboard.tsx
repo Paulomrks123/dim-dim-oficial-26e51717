@@ -177,7 +177,7 @@ function Body({ onAddTransaction }: { onAddTransaction: (type: "income" | "expen
             return (
               <Button variant="ghost" key={k} aria-pressed={active} onClick={() => setMk(k)}
                 data-tone={b < 0 ? "negative" : k === monthKey(now) ? "current" : "previous"}
-                className={`month-tab block h-auto min-w-0 rounded-lg border py-2 text-center ${active ? "month-active" : ""}`}>
+                className={`month-tone month-tab block h-auto min-w-0 rounded-lg border py-2 text-center ${active ? "month-active" : ""}`}>
                 <p className="text-xs">{short(k)}</p>
                 <p className="text-xs">{b ? Math.round(b).toLocaleString("pt-BR") : "—"}</p>
                 <span className="month-tab-dot mx-auto mt-0.5 block h-1 w-1 rounded-full" />
@@ -288,13 +288,13 @@ function Body({ onAddTransaction }: { onAddTransaction: (type: "income" | "expen
               const list = transactions.filter((t) => monthKey(t.date) === k);
               const b = totals(list).balance;
               return (
-                <div key={k} className="rounded-2xl border border-border bg-muted/60">
-                  <button onClick={() => setExpanded(expanded === k ? null : k)} className="flex w-full items-center gap-3 px-3 py-2 text-left">
-                    <Wallet className="h-4 w-4 text-muted-foreground" />
-                    <div className="flex-1"><p className="text-sm font-medium">{fullMonth(k)}</p><p className="text-[10px] text-muted-foreground">{list.length} transações</p></div>
-                    <div className="text-right"><p className={`text-sm ${b >= 0 ? "text-primary" : "text-destructive"}`}>{b >= 0 ? "+" : "-"}{brl(Math.abs(b))}</p><p className="text-[10px] text-muted-foreground">saldo</p></div>
-                    <ChevronDown className={`h-4 w-4 transition-transform ${expanded === k ? "rotate-180" : ""}`} />
-                  </button>
+                <div key={k} data-tone={b < 0 ? "negative" : "previous"} className="month-tone history-month rounded-2xl border">
+                  <Button variant="ghost" aria-expanded={expanded === k} onClick={() => setExpanded(expanded === k ? null : k)} className="history-month-toggle flex h-auto w-full justify-start whitespace-normal gap-3 rounded-2xl px-3 py-2 text-left">
+                    <Wallet className="h-4 w-4 shrink-0" />
+                    <div className="min-w-0 flex-1"><p className="text-sm font-medium">{fullMonth(k)}</p><p className="text-[10px] text-muted-foreground">{list.length} transações</p></div>
+                    <div className="shrink-0 text-right"><p className="history-month-balance whitespace-nowrap text-sm tabular-nums">{b >= 0 ? "+" : "-"}{brl(Math.abs(b))}</p><p className="text-[10px] text-muted-foreground">saldo</p></div>
+                    <ChevronDown className={`h-4 w-4 shrink-0 transition-transform ${expanded === k ? "rotate-180" : ""}`} />
+                  </Button>
                   {expanded === k && <div className="px-3 pb-2"><TransactionList items={list} /></div>}
                 </div>
               );
