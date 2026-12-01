@@ -16,19 +16,20 @@ export type Database = {
     Tables: {
       financial_accounts: {
         Row: {
-          data: Json
+          data: NonNullable<Json>
           revision: number
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          data?: Json
+          data?: NonNullable<Json>
           revision?: number
           updated_at?: string
           user_id?: string
         }
         Update: {
-          data?: Json
+          data?: NonNullable<Json>
           revision?: number
           updated_at?: string
           user_id?: string
@@ -48,6 +49,7 @@ export type Database = {
           start_month: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           amount: number
@@ -86,6 +88,7 @@ export type Database = {
           recurring_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category_id?: string | null
@@ -130,7 +133,7 @@ export type Database = {
       save_financial_account: {
         Args: { p_data: Json; p_revision: number }
         Returns: {
-          data: Json
+          data: NonNullable<Json>
           revision: number
           updated_at: string
           user_id: string
