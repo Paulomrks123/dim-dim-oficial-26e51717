@@ -37,6 +37,22 @@ describe("Exportação de um único mês", () => {
     expect(csv).not.toContain("Salário de novembro");
   });
 
+  it("coloca o resumo e os dados do gráfico no fim do CSV com os valores do mês", async () => {
+    const csv = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = () => reject(reader.error);
+      reader.readAsText(createFinancialCsv(state, "2026-12"));
+    });
+    const summaryAt = csv.lastIndexOf('"RESUMO"');
+    const chartAt = csv.indexOf('"RECEITA X CATEGORIAS"');
+    expect(summaryAt).toBeGreaterThan(csv.indexOf("Presente de dezembro"));
+    expect(chartAt).toBeGreaterThan(summaryAt);
+    expect(csv).toContain("R$ 4.901,00");
+    expect(csv).toContain('"Compras";"R$ 99,00";"2%"');
+    expect(csv).toContain('"Total gasto";"R$ 99,00";"2%"');
+  });
+
   it("preserva um mês escolhido mesmo quando ele não tem lançamentos", () => {
     const report = buildReport(state, { month: "2026-10" });
     expect(report.months).toEqual(["2026-10"]);

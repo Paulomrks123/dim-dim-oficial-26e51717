@@ -8,6 +8,8 @@
 - [x] Validar navegação, detalhes, formulário, exportação e telas pequenas com conta de teste.
 
 # Exportação PDF
+- [x] Aplicar o visual escuro e as cores das referências somente ao Resumo e ao Receita x Categorias no fim do PDF.
+- [x] Levar o resumo e os dados do gráfico para o fim do CSV e melhorar o contraste das demais páginas do PDF.
 - [x] Adicionar escolha de mês ao PDF e CSV e exportar somente os lançamentos e totais desse mês.
 - [x] Conferir downloads mensais, conteúdo e leiaute no celular e computador.
 - [x] Mostrar dia/mês cadastrado antes da descrição e valor de cada item do PDF (17/11), sem agrupar datas diferentes.

@@ -7,8 +7,12 @@ import { incomeShare } from "./income-share";
 export { defaultPdfOptions, type PdfOptions } from "./pdf-options";
 const SCALE = { normal: 1.365, large: 1.82, xlarge: 2.275 } as const; // +30% em toda a escala do PDF
 const THEMES = {
-  high: { ink: "#000000", muted: "#1f2937", grid: "#000000", head: "#000000", band: "#062f42", bandText: "#ffffff", brand: "#6ee7b7", fill: 0.78, line: 1 },
-  standard: { ink: "#1f2937", muted: "#6b7280", grid: "#9ca3af", head: "#3f4652", band: "#cfe6f1", bandText: "#0b4f6c", brand: "#0b4f6c", fill: 0.82, line: 0.5 },
+  high: { ink: "#000000", muted: "#111827", grid: "#000000", head: "#000000", band: "#062f42", bandText: "#ffffff", brand: "#6ee7b7", fill: 0.78, line: 1 },
+  standard: { ink: "#111827", muted: "#4b5563", grid: "#6b7280", head: "#1f2937", band: "#bfdbfe", bandText: "#0f172a", brand: "#0f766e", fill: 0.88, line: 0.65 },
+} as const;
+const DARK = {
+  background: "#070b1d", panel: "#11182e", grid: "#455574", text: "#f8fafc", muted: "#c4cee0",
+  cyan: "#45e6f2", income: "#43e6a4", expense: "#ff9877", danger: "#ff2020", track: "#19243d",
 } as const;
 
 const hexRgb = (hex: string) => { const n = parseInt(hex.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
@@ -115,8 +119,21 @@ export async function createFinancialPdf(state: ReportState, options: PdfOptions
     for (const e of b.extra) strong(e.label, e.values, "center");
     y += 12 * k;
   };
+  const darkPages = new Set<number>();
+  const startDarkPage = () => {
+    page();
+    pdf.setFillColor(DARK.background); pdf.rect(0, 0, W, H, "F");
+    darkPages.add(pdf.getNumberOfPages());
+    y = M;
+  };
+  const darkCell = (x: number, top: number, w: number, fill: string = DARK.panel, height = rowH) => {
+    pdf.setFillColor(fill); pdf.rect(x, top, w, height, "F");
+    pdf.setDrawColor(DARK.grid); pdf.setLineWidth(Math.max(T.line, 0.65)); pdf.rect(x, top, w, height);
+  };
+
   page(true);
-  blocks.forEach(drawBlock);
+  const summary = blocks.find((b) => b.title === "RESUMO");
+  blocks.filter((b) => b !== summary).forEach(drawBlock);
   if (goals.length) {
     if (y + fs(28) + rowH * 2 > H - footerRoom) page();
     txt("METAS", M, y + fs(16), fs(20), T.ink, "bold"); y += fs(28);
@@ -130,49 +147,96 @@ export async function createFinancialPdf(state: ReportState, options: PdfOptions
       y += rowH;
     }
   }
-  { // Gráfico final: receita do mês mais recente e % usada por categoria
+
+  // O resumo e o gráfico formam a seção final escura, sem alterar as tabelas anteriores.
+  if (summary) {
+    startDarkPage();
+    const summaryTitleSize = sizeFor("RESUMO", W - M * 2, fs(24), "bold");
+    pdf.setFont("Report", "bold"); pdf.setFontSize(summaryTitleSize);
+    const noteRoom = W - M * 2 - pdf.getTextWidth("RESUMO") - 20 * k;
+    const stackedNote = noteRoom < fs(15) * 10;
+    txt("RESUMO", M, y + fs(22), summaryTitleSize, DARK.cyan, "bold");
+    if (stackedNote) {
+      txt(summary.note, M, y + fs(22) + fs(24), sizeFor(summary.note, W - M * 2, fs(16), "normal"), DARK.muted);
+      y += fs(58) + 8 * k;
+    } else {
+      txt(summary.note, W - M, y + fs(20), sizeFor(summary.note, noteRoom, fs(16), "normal"), DARK.muted, "normal", "right");
+      y += fs(34) + 8 * k;
+    }
+    pdf.setFillColor(DARK.cyan); pdf.rect(M, y, W - M * 2, Math.max(2, 2 * k), "F");
+    y += 10 * k;
+    const income = summary.rows.find((r) => r.label === "Receitas")?.values ?? months.map(() => 0);
+    const expense = summary.rows.find((r) => r.label === "Despesas")?.values ?? months.map(() => 0);
+    const balance = summary.extra.find((e) => e.label === "SALDO")?.values ?? months.map(() => money(0));
+    const spentPct = summary.extra.find((e) => e.label === "% Gasto da Receita")?.values ?? months.map(() => "0%");
+    const summaryRow = (label: string, values: string[], tone: string, negative: boolean[] = []) => {
+      if (y + rowH > H - footerRoom) startDarkPage();
+      darkCell(tableX, y, labelW);
+      const align = label === "SALDO" ? "right" : "left";
+      txt(label, align === "right" ? tableX + labelW - pad : tableX + pad, y + base, sizeFor(label, labelW - pad * 2, fs(15), "bold"), DARK.text, "bold", align);
+      months.forEach((_, i) => {
+        const isNegative = negative[i] ?? false;
+        darkCell(colX + colW * i, y, colW, isNegative ? DARK.danger : DARK.panel);
+        value(values[i] ?? "", colX + colW * i, y, "bold", "right", isNegative ? DARK.text : tone);
+      });
+      y += rowH;
+    };
+    summaryRow("Receitas", income.map(money), DARK.income);
+    summaryRow("Despesas", expense.map(money), DARK.expense);
+    summaryRow("SALDO", balance, DARK.income, months.map((_, i) => (income[i] ?? 0) - (expense[i] ?? 0) < 0));
+    summaryRow("% Gasto da Receita", spentPct, DARK.expense);
+
     const mk = months[months.length - 1] ?? "";
     const d = incomeShare(state.transactions, state.categories, mk);
     const barH = 12 * k, gap = 8 * k, lineH = fs(15) * 1.2;
-    if (y + fs(28) + rowH * 2 > H - footerRoom) page();
-    y += 8 * k;
-    txt("RECEITA X CATEGORIAS", M, y + fs(18), fs(20), T.ink, "bold");
-    y += fs(28);
+    y += 18 * k;
+    if (y + fs(70) > H - footerRoom) startDarkPage();
+    txt("RECEITA X CATEGORIAS", M, y + fs(20), sizeFor("RECEITA X CATEGORIAS", W - M * 2, fs(23), "bold"), DARK.text, "bold");
+    y += fs(32);
     const head = `${monthLabel(mk)} · Receita ${money(d.income)}`;
-    txt(head, M, y + fs(15), sizeFor(head, W - M * 2, fs(16), "bold"), T.ink, "bold");
+    txt(head, M, y + fs(15), sizeFor(head, W - M * 2, fs(16), "bold"), DARK.cyan, "bold");
     y += fs(16) * 1.4 + 6 * k;
     const full = W - M * 2;
     for (const r of d.rows) {
       const right = `${money(r.value)} · ${r.pct}%`;
+      const color = tint(r.color, 0.32);
       pdf.setFont("Report", "bold"); pdf.setFontSize(fs(15));
       const rw = pdf.getTextWidth(right) + pad;
-      const lines: string[] = pdf.splitTextToSize(r.name, full - rw - pad);
-      const h = lines.length * lineH + 4 * k + barH + gap;
-      if (y + h > H - footerRoom) page();
-      lines.forEach((l, i) => txt(l, M, y + fs(15) + i * lineH, fs(15), shade(r.color, options.contrast === "high" ? 0.12 : 0.2), "bold"));
-      txt(right, W - M, y + fs(15), fs(15), r.pct > 100 ? "#b91c1c" : T.ink, "bold", "right");
-      y += lines.length * lineH + 4 * k;
-      pdf.setFillColor(tint(r.color, 0.85)); pdf.rect(M, y, full, barH, "F");
-      pdf.setFillColor(r.color); pdf.rect(M, y, full * Math.min(100, r.pct) / 100, barH, "F");
-      pdf.setDrawColor(T.grid); pdf.setLineWidth(T.line); pdf.rect(M, y, full, barH);
+      const stacked = full - rw - pad < fs(15) * 10;
+      const lines: string[] = pdf.splitTextToSize(r.name.toUpperCase(), stacked ? full : full - rw - pad);
+      const textLines = lines.length + (stacked ? 1 : 0);
+      const h = textLines * lineH + 4 * k + barH + gap;
+      if (y + h > H - footerRoom) startDarkPage();
+      lines.forEach((l, i) => txt(l, M, y + fs(15) + i * lineH, fs(15), color, "bold"));
+      txt(right, W - M, y + fs(15) + (stacked ? lines.length * lineH : 0), sizeFor(right, stacked ? full : full * 0.52, fs(15), "bold"), color, "bold", "right");
+      y += textLines * lineH + 4 * k;
+      pdf.setFillColor(DARK.track); pdf.rect(M, y, full, barH, "F");
+      pdf.setFillColor(color); pdf.rect(M, y, full * Math.min(100, r.pct) / 100, barH, "F");
+      pdf.setDrawColor(DARK.grid); pdf.setLineWidth(Math.max(T.line, 0.65)); pdf.rect(M, y, full, barH);
       y += barH + gap;
     }
-    if (!d.rows.length) { txt("Sem despesas no mês.", M, y + fs(15), fs(15), T.muted); y += lineH + gap; }
-    const sum = (label: string, v: string, tone: string = T.ink) => {
-      if (y + rowH > H - footerRoom) page();
-      cell(M, y, full, tint("#0b4f6c", T.fill));
-      txt(label, M + pad, y + base, fs(15), T.ink, "bold");
-      txt(v, W - M - pad, y + base, fs(15), tone, "bold", "right");
+    if (!d.rows.length) { txt("Sem despesas no mês.", M, y + fs(15), fs(15), DARK.muted); y += lineH + gap; }
+    const sum = (label: string, v: string, tone: string, negative = false) => {
+      if (y + rowH > H - footerRoom) startDarkPage();
+      darkCell(M, y, full);
+      if (negative) { pdf.setFillColor(DARK.danger); pdf.rect(colX, y, W - M - colX, rowH, "F"); }
+      txt(label, M + pad, y + base, fs(15), DARK.text, "bold");
+      txt(v, W - M - pad, y + base, sizeFor(v, W - M - colX - pad * 2, fs(15), "bold"), negative ? DARK.text : tone, "bold", "right");
       y += rowH;
     };
-    sum("Total gasto", `${money(d.spent)} · ${d.spentPct}%`, d.spentPct > 100 ? "#b91c1c" : T.ink);
-    sum("Sobra", money(d.left), d.left < 0 ? "#b91c1c" : T.ink);
+    sum("Total gasto", `${money(d.spent)} · ${d.spentPct}%`, d.spentPct > 100 ? DARK.expense : DARK.text);
+    sum("Sobra", money(d.left), d.left < 0 ? DARK.text : DARK.income, d.left < 0);
   }
   const n = pdf.getNumberOfPages();
   for (let i = 1; i <= n; i++) {
     pdf.setPage(i);
-    txt(fit(`Meu Dim Dim · Emitido em ${new Date().toLocaleDateString("pt-BR")}${state.name ? " · " + state.name : ""}`, W - M * 2 - 80, fs(13)), M, H - 18, fs(13), T.muted);
-    txt(`${i} / ${n}`, W - M, H - 18, fs(13), T.muted, "normal", "right");
+    const footerTone = darkPages.has(i) ? DARK.muted : T.muted;
+    const footerY = H - 14 * k, pageLabel = `${i} / ${n}`;
+    pdf.setFont("Report", "normal"); pdf.setFontSize(fs(13));
+    const pageLabelWidth = pdf.getTextWidth(pageLabel);
+    const footerText = `Meu Dim Dim · Emitido em ${new Date().toLocaleDateString("pt-BR")}${state.name ? " · " + state.name : ""}`;
+    txt(fit(footerText, W - M * 2 - pageLabelWidth - 16 * k, fs(13)), M, footerY, fs(13), footerTone);
+    txt(pageLabel, W - M, footerY, fs(13), footerTone, "normal", "right");
   }
   return pdf.output("blob");
 }
