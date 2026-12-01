@@ -176,10 +176,11 @@ function Body({ onAddTransaction }: { onAddTransaction: (type: "income" | "expen
             const active = k === mk;
             return (
               <Button variant="ghost" key={k} aria-pressed={active} onClick={() => setMk(k)}
-                className={`month-tab block h-auto rounded-lg border bg-surface py-2 text-center ${active ? "month-active border-primary text-primary" : "border-border text-muted-foreground"}`}>
+                data-tone={b < 0 ? "negative" : k === monthKey(now) ? "current" : "previous"}
+                className={`month-tab block h-auto min-w-0 rounded-lg border py-2 text-center ${active ? "month-active" : ""}`}>
                 <p className="text-xs">{short(k)}</p>
                 <p className="text-xs">{b ? Math.round(b).toLocaleString("pt-BR") : "—"}</p>
-                <span className={`mx-auto mt-0.5 block h-1 w-1 rounded-full ${active ? "bg-primary" : "bg-muted-foreground/40"}`} />
+                <span className="month-tab-dot mx-auto mt-0.5 block h-1 w-1 rounded-full" />
               </Button>
             );
           })}

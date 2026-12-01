@@ -1,4 +1,5 @@
 # Transformação cinematográfica
+- [x] Conferir o erro informado e as cores dos cartões mensais do topo: negativo vermelho, anteriores azul e atual verde.
 - [x] Renovar identidade, entrada, navegação, painel e páginas internas sem alterar dados ou regras financeiras.
 - [x] Implementar superfícies, botões, animações, parallax multicamadas e movimento reduzido.
 - [x] Validar navegação, detalhes, formulário, exportação e telas pequenas com conta de teste.
