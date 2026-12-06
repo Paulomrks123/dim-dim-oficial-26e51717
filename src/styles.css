@@ -1818,3 +1818,74 @@ lovable-badge,
   .dashboard-composition .balance-panel { padding: 5px 8px !important; }
   .dashboard-composition .history-month-toggle { padding-block: 4px !important; }
 }
+
+
+/* Ajuste adicional solicitado: cards mais achatados, com foco no histórico. */
+.dashboard-composition .month-tab,
+.dashboard-composition .balance-panel,
+.dashboard-composition .metric-pair > button,
+.dashboard-composition .income-share .category-share-row {
+  min-height: 0 !important;
+}
+.dashboard-composition .month-tab {
+  padding-block: 2px !important;
+}
+.dashboard-composition .balance-panel {
+  padding-block: 4px !important;
+}
+.dashboard-composition .metric-pair > button {
+  padding-block: 4px !important;
+}
+.dashboard-composition .income-share .category-share-row {
+  padding-block: 3px !important;
+}
+.dashboard-composition .donut-panel .h-\\[44px\\] {
+  height: 36px !important;
+}
+
+/* Histórico: aproximadamente metade da altura anterior por item. */
+.dashboard-composition .history-section {
+  padding-block: 4px !important;
+}
+.dashboard-composition .history-section > div:first-child {
+  margin-bottom: 3px !important;
+}
+.dashboard-composition .history-section > div:last-child {
+  gap: 2px !important;
+}
+.dashboard-composition .history-month {
+  border-radius: 6px !important;
+}
+.dashboard-composition .history-month-toggle {
+  min-height: 0 !important;
+  padding: 2px 6px !important;
+  gap: 4px !important;
+  border-radius: 6px !important;
+}
+.dashboard-composition .history-month-toggle > svg {
+  width: 11px !important;
+  height: 11px !important;
+}
+.dashboard-composition .history-month-toggle > div p:first-child {
+  font-size: 0.78rem !important;
+  line-height: 1 !important;
+}
+.dashboard-composition .history-month-toggle > div p + p {
+  margin-top: 1px !important;
+  font-size: 0.6rem !important;
+  line-height: 1 !important;
+}
+.dashboard-composition .history-month-toggle .history-month-balance {
+  font-size: 0.9rem !important;
+  line-height: 1 !important;
+}
+.dashboard-composition .history-month-toggle .history-month-amount p + p {
+  margin-top: 1px !important;
+  font-size: 0.58rem !important;
+  line-height: 1 !important;
+}
+@media (max-width: 767px) {
+  .dashboard-composition .history-month-toggle {
+    padding: 2px 5px !important;
+  }
+}
