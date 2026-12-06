@@ -16,7 +16,7 @@ export interface State {
   syncedRecurring?: string[] | undefined;
 }
 export type Layout = "mini" | "compact" | "normal" | "large";
-export const LAYOUT_SIZE: Record<Layout, string> = { mini: "10px", compact: "11px", normal: "12px", large: "13.5px" };
+export const LAYOUT_SIZE: Record<Layout, string> = { mini: "8px", compact: "9px", normal: "10px", large: "11px" };
 
 const KEY = "meu-dim-dim:v2";
 let storageKey = KEY;
