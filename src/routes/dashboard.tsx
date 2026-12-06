@@ -243,7 +243,7 @@ function Body({ onAddTransaction }: { onAddTransaction: (type: "income" | "expen
                       </span>
                       <span className="w-full min-w-0 text-right text-[11px] tabular-nums">
                         <FitAmount className="dashboard-amount" text={brl(c.value)} />
-                        <span className="text-muted-foreground">{m.expense ? ((c.value / m.expense) * 100).toFixed(1) : "0.0"}%</span>
+                        <span style={{ color: c.color }}>{m.expense ? ((c.value / m.expense) * 100).toFixed(1) : "0.0"}%</span>
                       </span>
                     </Button>
                   ))}
