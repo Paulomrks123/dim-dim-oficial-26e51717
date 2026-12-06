@@ -1976,3 +1976,8 @@ lovable-badge,
   font-size: 0.72rem !important;
   line-height: 1.1 !important;
 }
+
+/* Fundo do card do gráfico de categorias. */
+.dashboard-composition .donut-panel {
+  background: #05161A !important;
+}
