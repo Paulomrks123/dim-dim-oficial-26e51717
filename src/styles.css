@@ -1669,3 +1669,149 @@ lovable-badge,
 .app-sidebar nav .nav-link {
   min-height: 48px;
 }
+
+/* Compactação global real do Dashboard: reduzir a altura dos cards em ~40%. */
+.dashboard-composition > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 5px !important;
+}
+.dashboard-composition .month-selector { gap: 5px !important; }
+.dashboard-composition .month-selector .month-tab {
+  min-height: 0 !important;
+  padding: 3px 5px !important;
+  line-height: 1.1 !important;
+}
+.dashboard-composition .month-selector .month-tab > p:first-child {
+  line-height: 1.1 !important;
+  margin: 0 !important;
+}
+.dashboard-composition .month-selector .month-tab .dashboard-amount {
+  font-size: 1.2rem !important;
+  line-height: 1.15 !important;
+}
+.dashboard-composition .month-selector .month-tab-dot {
+  margin-top: 2px !important;
+}
+.dashboard-composition .balance-panel {
+  min-height: 0 !important;
+  padding: 6px 10px !important;
+  gap: 7px !important;
+}
+.dashboard-composition .balance-icon {
+  width: 26px !important;
+  height: 26px !important;
+}
+.dashboard-composition .balance-icon svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+.dashboard-composition .balance-copy p:first-child {
+  line-height: 1.15 !important;
+}
+.dashboard-composition .balance-copy p + p {
+  line-height: 1.1 !important;
+}
+.dashboard-composition .balance-value {
+  font-size: 1.65rem !important;
+  line-height: 1.1 !important;
+}
+.dashboard-composition .metric-pair { gap: 5px !important; }
+.dashboard-composition .metric-pair > button {
+  min-height: 0 !important;
+  padding: 6px 8px !important;
+  line-height: 1.15 !important;
+}
+.dashboard-composition .metric-pair > button > div:first-child p {
+  font-size: 0.95rem !important;
+  line-height: 1.1 !important;
+}
+.dashboard-composition .metric-pair > button > p {
+  margin-top: 3px !important;
+  font-size: 1.45rem !important;
+  line-height: 1.1 !important;
+}
+.dashboard-composition .income-share > div:first-child {
+  margin-bottom: 5px !important;
+}
+.dashboard-composition .income-share ul {
+  gap: 4px !important;
+}
+.dashboard-composition .income-share .category-share-row {
+  min-height: 0 !important;
+  padding: 5px 8px !important;
+  line-height: 1.15 !important;
+}
+.dashboard-composition .income-share .share-row-copy {
+  line-height: 1.15 !important;
+}
+.dashboard-composition .income-share .share-row-copy > div > span + span {
+  margin-top: 2px !important;
+  font-size: 0.85rem !important;
+}
+.dashboard-composition .income-share .share-row-value {
+  font-size: 1.15rem !important;
+  line-height: 1.1 !important;
+}
+.dashboard-composition .income-share .category-share-row > div:last-child {
+  height: 5px !important;
+  margin-top: 3px !important;
+}
+.dashboard-composition .income-share > div:last-child {
+  margin-top: 5px !important;
+  padding-top: 5px !important;
+  line-height: 1.15 !important;
+}
+.dashboard-composition .dashboard-charts {
+  gap: 5px !important;
+  padding-block: 5px !important;
+}
+.dashboard-composition .donut-panel {
+  min-height: 0 !important;
+}
+.dashboard-composition .donut-category-name {
+  font-size: 0.9rem !important;
+  line-height: 1.05 !important;
+}
+.dashboard-composition .donut-panel .dashboard-amount {
+  font-size: 1.1rem !important;
+  line-height: 1.05 !important;
+}
+.dashboard-composition .history-section {
+  padding-block: 7px !important;
+}
+.dashboard-composition .history-section > div:first-child {
+  margin-bottom: 5px !important;
+}
+.dashboard-composition .history-section > div:last-child {
+  display: grid;
+  gap: 4px !important;
+}
+.dashboard-composition .history-month,
+.dashboard-composition .history-month-toggle {
+  min-height: 0 !important;
+  border-radius: 8px !important;
+}
+.dashboard-composition .history-month-toggle {
+  padding: 5px 8px !important;
+  gap: 7px !important;
+  line-height: 1.1 !important;
+}
+.dashboard-composition .history-month-toggle > svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+.dashboard-composition .history-month-toggle > div p:first-child {
+  font-size: 0.95rem !important;
+  line-height: 1.1 !important;
+}
+.dashboard-composition .history-month-toggle > div p + p {
+  font-size: 0.72rem !important;
+  line-height: 1.05 !important;
+}
+.dashboard-composition .history-month-toggle .history-month-balance {
+  font-size: 1.15rem !important;
+  line-height: 1.05 !important;
+}
+@media (max-width: 767px) {
+  .dashboard-composition .balance-panel { padding: 5px 8px !important; }
+  .dashboard-composition .history-month-toggle { padding-block: 4px !important; }
+}
