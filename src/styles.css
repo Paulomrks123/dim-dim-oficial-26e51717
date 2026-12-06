@@ -348,10 +348,10 @@ button, a, input, select, [tabindex="0"] { -webkit-tap-highlight-color: transpar
 .income-share h2, .history-section h2 { font-family: var(--font-display); font-size: 1.3rem; }
 .category-share-row { padding: 6px 10px; border-color: color-mix(in oklab, var(--category-color) 65%, var(--border)); background: linear-gradient(115deg, color-mix(in oklab, var(--category-color) 6%, var(--surface)), var(--surface)); box-shadow: inset 3px 0 var(--category-color), 0 0 8px color-mix(in oklab, var(--category-color) 9%, transparent); }
 .share-row-copy { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 8px; }
-.share-row-value { white-space: nowrap; }
+.share-row-value { white-space: nowrap; font-size: 1.2rem; font-weight: 700; }
 .category-share-row:hover { background: color-mix(in oklab, var(--category-color) 10%, var(--surface)); color: var(--foreground); }
 .balance-panel:hover, .metric-income:hover, .metric-expense:hover { color: var(--foreground); }
-.category-percent { color: var(--category-color); font-size: 1.2rem; }
+.category-percent { color: var(--category-color); }
 .share-fill { background: var(--category-color); box-shadow: 0 0 8px color-mix(in oklab, var(--category-color) 20%, transparent); }
 .donut-panel { align-self: center; background: var(--gradient-card); border: 1px solid var(--border); border-radius: 8px; padding: 0; box-shadow: var(--surface-shadow); }
 .category-tile { position: relative; min-width: 0; transition: transform .35s var(--motion-ease), box-shadow .35s; }
@@ -391,7 +391,8 @@ button, a, input, select, [tabindex="0"] { -webkit-tap-highlight-color: transpar
   .dashboard-charts { gap: 10px; }
   .premium-details { border-radius: 8px; }
 }
-@media (max-width: 340px) { .share-row-copy { grid-template-columns: minmax(0,1fr); } .share-row-value { justify-self: end; } .category-tile { gap: 6px; padding: 8px; } }
+@media (max-width: 480px) { .share-row-copy { grid-template-columns: minmax(0,1fr); } .share-row-value { justify-self: end; } }
+@media (max-width: 340px) { .category-tile { gap: 6px; padding: 8px; } }
 @media (prefers-reduced-motion: reduce) { .cinematic-scene > div { transform: none; } .cinematic-reveal { opacity: 1; transform: none; } .premium-button:hover, .category-tile:hover, .nav-link:hover { transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .category-columns .recharts-bar-rectangle { animation: none; }
