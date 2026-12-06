@@ -54,7 +54,7 @@ function ArrowLabels({ data, w, h }: { data: Slice[]; w: number; h: number }) {
   const outerRadius = Math.max(34, Math.min(w, h) * 0.30);
   const categoryTotal = data.reduce((sum, item) => sum + item.value, 0);
   const paddingAngle = 3;
-  const rowHeight = 68;
+  const rowHeight = 160;
   const listTop = (h - data.length * rowHeight) / 2;
   const targetX = panelWidth * 0.42 + 11;
   let cumulativeAngle = 0;
@@ -219,7 +219,7 @@ function Body({ onAddTransaction }: { onAddTransaction: (type: "income" | "expen
 
         {/* Despesas x Categorias — gráfico compacto à esquerda e categorias à direita */}
         <section className="dashboard-charts w-full">
-          <div className="donut-panel relative w-full animate-fade-up fx-pie" style={{ height: Math.max(280, byCat.length * 68 + 24), minWidth: 0 }}>
+          <div className="donut-panel relative w-full animate-fade-up fx-pie" style={{ height: Math.max(300, byCat.length * 160 + 24), minWidth: 0 }}>
             {byCat.length > 0 && (
               <>
                 <div className="absolute inset-y-0 left-0 z-10 w-[40%]">
@@ -236,10 +236,10 @@ function Body({ onAddTransaction }: { onAddTransaction: (type: "income" | "expen
                 <ArrowLabels data={byCat} w={size.w} h={size.h} />
                 <div className="absolute inset-y-0 right-0 z-20 flex w-[58%] flex-col justify-center py-3">
                   {byCat.map((c) => (
-                    <Button variant="ghost" key={c.id} type="button" onClick={() => catDetails(c)} className="flex h-[68px] w-full min-w-0 flex-col items-start justify-center gap-1 whitespace-normal rounded-none border-b border-border/60 px-1.5 text-left last:border-0">
+                    <Button variant="ghost" key={c.id} type="button" onClick={() => catDetails(c)} className="flex h-[160px] shrink-0 w-full min-w-0 flex-col items-start justify-center gap-1 whitespace-normal rounded-none border-b border-border/60 px-1.5 text-left last:border-0">
                       <span className="flex min-w-0 items-center gap-1.5">
                         <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: c.color }} />
-                        <span className="truncate text-xs font-semibold">{c.icon ? `${c.icon} ` : ""}{c.name}</span>
+                        <span className="donut-category-name min-w-0 font-semibold">{c.icon ? `${c.icon} ` : ""}{c.name}</span>
                       </span>
                       <span className="w-full min-w-0 text-right text-[11px] tabular-nums">
                         <FitAmount className="dashboard-amount" text={brl(c.value)} />

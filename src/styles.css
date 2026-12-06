@@ -408,6 +408,16 @@ button, a, input, select, [tabindex="0"] { -webkit-tap-highlight-color: transpar
   .history-month-toggle > svg:last-child { grid-column: 3; grid-row: 1 / 3; }
 }
 @media (max-width: 340px) { .category-tile { gap: 6px; padding: 8px; } }
+.dashboard-composition :is(p, span, h2, b):not(.balance-value):not(.balance-value *) {
+  font-size: var(--dashboard-amount-size);
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.dashboard-composition p, .dashboard-composition h2 { overflow-wrap: anywhere; }
+.history-section > div:first-child { flex-wrap: wrap; gap: 8px; }
+.donut-category-name { overflow-wrap: anywhere; }
+.share-row-copy { align-items: start; }
+.metric-pair > button > div { flex-wrap: wrap; }
 @media (prefers-reduced-motion: reduce) { .cinematic-scene > div { transform: none; } .cinematic-reveal { opacity: 1; transform: none; } .premium-button:hover, .category-tile:hover, .nav-link:hover { transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .category-columns .recharts-bar-rectangle { animation: none; }
