@@ -1939,3 +1939,36 @@ lovable-badge,
   width: 18px !important;
   height: 18px !important;
 }
+
+/* Tipografia dos valores e do histórico mensal — ajuste solicitado. */
+.dashboard-composition {
+  --dashboard-amount-size: 1.6rem;
+}
+.dashboard-composition .dashboard-amount,
+.dashboard-composition .share-row-value,
+.dashboard-composition .metric-pair > button > p,
+.dashboard-composition .balance-value,
+.dashboard-composition .history-month-balance {
+  font-size: 1.6rem !important;
+  line-height: 1.15 !important;
+}
+.dashboard-composition .month-selector .month-tab .dashboard-amount,
+.dashboard-composition .donut-panel .dashboard-amount {
+  font-size: 1.6rem !important;
+}
+.dashboard-composition .history-section h2 {
+  font-size: 1.12rem !important;
+}
+.dashboard-composition .history-month-toggle > div p:first-child {
+  font-size: 1.02rem !important;
+  line-height: 1.15 !important;
+}
+.dashboard-composition .history-month-toggle > div p + p {
+  font-size: 0.78rem !important;
+  line-height: 1.15 !important;
+}
+.dashboard-composition .history-month-toggle .history-month-amount p + p {
+  font-size: 0.74rem !important;
+  line-height: 1.15 !important;
+}
+
