@@ -1918,3 +1918,24 @@ lovable-badge,
 .dashboard-composition .history-month-toggle .history-month-amount p + p {
   font-size: 0.64rem !important;
 }
+
+
+/* Menu sanduíche: texto em tamanho médio e itens mais compactos. */
+.app-sidebar nav .nav-link,
+.app-sidebar > button,
+.app-sidebar [aria-label="Exportar dados"] button {
+  font-size: 1rem !important;
+  line-height: 1.2 !important;
+}
+.app-sidebar nav .nav-link {
+  min-height: 40px !important;
+  padding-top: 7px !important;
+  padding-bottom: 7px !important;
+}
+.app-sidebar nav {
+  gap: 4px !important;
+}
+.app-sidebar nav .nav-link svg {
+  width: 18px !important;
+  height: 18px !important;
+}
