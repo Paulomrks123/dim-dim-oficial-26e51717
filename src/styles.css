@@ -1940,3 +1940,39 @@ lovable-badge,
   width: 18px !important;
   height: 18px !important;
 }
+
+/* Tipografia ampliada: valores de receitas/categorias e histórico mensal. */
+.dashboard-composition .metric-pair > button > p {
+  font-size: 1.65rem !important;
+  line-height: 1.12 !important;
+}
+.dashboard-composition .income-share .share-row-value {
+  font-size: 1.3rem !important;
+  line-height: 1.15 !important;
+}
+.dashboard-composition .income-share .share-row-value b {
+  font-size: inherit !important;
+}
+.dashboard-composition .donut-panel .text-right {
+  font-size: 1.15rem !important;
+  line-height: 1.15 !important;
+}
+.dashboard-composition .donut-panel .dashboard-amount {
+  font-size: 1.15rem !important;
+}
+.dashboard-composition .history-month-toggle > div p:first-child {
+  font-size: 0.95rem !important;
+  line-height: 1.12 !important;
+}
+.dashboard-composition .history-month-toggle > div p + p {
+  font-size: 0.75rem !important;
+  line-height: 1.1 !important;
+}
+.dashboard-composition .history-month-toggle .history-month-balance {
+  font-size: 1.05rem !important;
+  line-height: 1.1 !important;
+}
+.dashboard-composition .history-month-toggle .history-month-amount p + p {
+  font-size: 0.72rem !important;
+  line-height: 1.1 !important;
+}
