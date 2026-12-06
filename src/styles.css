@@ -1768,12 +1768,15 @@ lovable-badge,
   min-height: 0 !important;
 }
 .dashboard-composition .donut-category-name {
-  font-size: 0.9rem !important;
+  font-size: 0.82rem !important;
   line-height: 1.05 !important;
 }
 .dashboard-composition .donut-panel .dashboard-amount {
-  font-size: 1.1rem !important;
+  font-size: 1rem !important;
   line-height: 1.05 !important;
+}
+.dashboard-composition .donut-panel .text-right {
+  font-size: 10px !important;
 }
 .dashboard-composition .history-section {
   padding-block: 7px !important;
