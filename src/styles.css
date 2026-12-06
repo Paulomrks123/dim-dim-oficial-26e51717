@@ -1889,3 +1889,32 @@ lovable-badge,
     padding: 2px 5px !important;
   }
 }
+
+
+/* Legibilidade: gráfico de categorias e cards do histórico. */
+.dashboard-composition .donut-category-name {
+  font-size: 0.92rem !important;
+  line-height: 1.12 !important;
+}
+.dashboard-composition .donut-panel .dashboard-amount {
+  font-size: 1.08rem !important;
+  line-height: 1.1 !important;
+}
+.dashboard-composition .donut-panel .text-right {
+  font-size: 12px !important;
+}
+.dashboard-composition .history-month-toggle > div p:first-child {
+  font-size: 0.9rem !important;
+  line-height: 1.08 !important;
+}
+.dashboard-composition .history-month-toggle > div p + p {
+  font-size: 0.68rem !important;
+  line-height: 1.05 !important;
+}
+.dashboard-composition .history-month-toggle .history-month-balance {
+  font-size: 1.02rem !important;
+  line-height: 1.08 !important;
+}
+.dashboard-composition .history-month-toggle .history-month-amount p + p {
+  font-size: 0.64rem !important;
+}
