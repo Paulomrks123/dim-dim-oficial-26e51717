@@ -1903,20 +1903,21 @@ lovable-badge,
 .dashboard-composition .donut-panel .text-right {
   font-size: 12px !important;
 }
+/* Meses anteriores: manter sempre a tipografia mínima dos cards inferiores. */
 .dashboard-composition .history-month-toggle > div p:first-child {
-  font-size: 0.9rem !important;
-  line-height: 1.08 !important;
+  font-size: 0.78rem !important;
+  line-height: 1 !important;
 }
 .dashboard-composition .history-month-toggle > div p + p {
-  font-size: 0.68rem !important;
-  line-height: 1.05 !important;
+  font-size: 0.6rem !important;
+  line-height: 1 !important;
 }
 .dashboard-composition .history-month-toggle .history-month-balance {
-  font-size: 1.02rem !important;
-  line-height: 1.08 !important;
+  font-size: 0.9rem !important;
+  line-height: 1 !important;
 }
 .dashboard-composition .history-month-toggle .history-month-amount p + p {
-  font-size: 0.64rem !important;
+  font-size: 0.58rem !important;
 }
 
 
@@ -1924,7 +1925,7 @@ lovable-badge,
 .app-sidebar nav .nav-link,
 .app-sidebar > button,
 .app-sidebar [aria-label="Exportar dados"] button {
-  font-size: 1.25rem !important;
+  font-size: 18px !important;
   line-height: 1.3 !important;
 }
 .app-sidebar nav .nav-link {
