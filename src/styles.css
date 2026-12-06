@@ -1658,3 +1658,14 @@ lovable-badge,
   .dashboard-composition { --dashboard-amount-size: 1.55rem; }
   .dashboard-composition .balance-panel { min-height: 62px; }
 }
+
+/* Menu sanduíche: tipografia ampliada e legível em todos os itens. */
+.app-sidebar nav .nav-link,
+.app-sidebar > button,
+.app-sidebar [aria-label="Exportar dados"] button {
+  font-size: 1.125rem !important;
+  line-height: 1.4 !important;
+}
+.app-sidebar nav .nav-link {
+  min-height: 48px;
+}
