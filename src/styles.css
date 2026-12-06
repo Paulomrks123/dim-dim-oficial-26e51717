@@ -1625,3 +1625,36 @@ lovable-badge,
   color: #ffffff !important;
   border-color: #fca5a5 !important;
 }
+
+
+/* Escala geral do Dashboard: o antigo tamanho grande passa a ser a nova base compacta. */
+.dashboard-composition {
+  --dashboard-gap: 9px;
+  --dashboard-amount-size: 1.55rem;
+}
+.dashboard-composition > :not(:last-child) { margin-block-end: var(--dashboard-gap); }
+.dashboard-composition .month-tab { padding-block: 5px !important; }
+.dashboard-composition .balance-panel {
+  min-height: 66px;
+  padding: 9px 12px !important;
+}
+.dashboard-composition .metric-pair { gap: 8px; }
+.dashboard-composition .metric-pair > button { padding: 9px 11px !important; }
+.dashboard-composition .income-share ul {
+  display: grid;
+  gap: 6px;
+}
+.dashboard-composition .income-share ul > li { margin-top: 0; }
+.dashboard-composition .income-share .category-share-row {
+  padding: 8px 10px !important;
+}
+.dashboard-composition .dashboard-charts { gap: 8px; padding-block: 9px; }
+.dashboard-composition .donut-panel { min-height: 0 !important; }
+.dashboard-composition .history-month-toggle { padding-block: 7px; }
+@media (min-width: 1100px) {
+  .dashboard-composition .donut-panel { min-height: 0 !important; }
+}
+@media (max-width: 767px) {
+  .dashboard-composition { --dashboard-amount-size: 1.55rem; }
+  .dashboard-composition .balance-panel { min-height: 62px; }
+}
