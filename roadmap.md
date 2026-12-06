@@ -1,4 +1,5 @@
 # Transformação cinematográfica
+- [x] Igualar os valores do gráfico e dos meses ao tamanho de Despesas, preservando o Saldo Atual e conferindo celular e computador.
 - [x] Usar o vermelho #4A1020 nos cartões de meses com saldo negativo.
 - [x] Usar o azul #3A43D6 nos cartões de meses anteriores.
 - [x] Aplicar as cores mensais aos cartões de Meses Anteriores e conferir sua expansão no celular.

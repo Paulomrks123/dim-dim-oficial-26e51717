@@ -54,7 +54,7 @@ function ArrowLabels({ data, w, h }: { data: Slice[]; w: number; h: number }) {
   const outerRadius = Math.max(34, Math.min(w, h) * 0.30);
   const categoryTotal = data.reduce((sum, item) => sum + item.value, 0);
   const paddingAngle = 3;
-  const rowHeight = 48;
+  const rowHeight = 68;
   const listTop = (h - data.length * rowHeight) / 2;
   const targetX = panelWidth * 0.42 + 11;
   let cumulativeAngle = 0;
@@ -187,7 +187,7 @@ function Body({ onAddTransaction }: { onAddTransaction: (type: "income" | "expen
                 data-tone={b < 0 ? "negative" : k === monthKey(now) ? "current" : "previous"}
                 className={`month-tone month-tab block h-auto min-w-0 rounded-lg border py-2 text-center ${active ? "month-active" : ""}`}>
                 <p className="text-xs">{short(k)}</p>
-                <p className="text-sm font-semibold tabular-nums"><FitAmount text={b ? Math.round(b).toLocaleString("pt-BR") : "—"} /></p>
+                <p className="dashboard-amount tabular-nums"><FitAmount text={b ? Math.round(b).toLocaleString("pt-BR") : "—"} /></p>
                 <span className="month-tab-dot mx-auto mt-0.5 block h-1 w-1 rounded-full" />
               </Button>
             );
@@ -219,7 +219,7 @@ function Body({ onAddTransaction }: { onAddTransaction: (type: "income" | "expen
 
         {/* Despesas x Categorias — gráfico compacto à esquerda e categorias à direita */}
         <section className="dashboard-charts w-full">
-          <div className="donut-panel relative w-full animate-fade-up fx-pie" style={{ height: Math.max(240, byCat.length * 48 + 24), minWidth: 0 }}>
+          <div className="donut-panel relative w-full animate-fade-up fx-pie" style={{ height: Math.max(280, byCat.length * 68 + 24), minWidth: 0 }}>
             {byCat.length > 0 && (
               <>
                 <div className="absolute inset-y-0 left-0 z-10 w-[40%]">
@@ -236,21 +236,21 @@ function Body({ onAddTransaction }: { onAddTransaction: (type: "income" | "expen
                 <ArrowLabels data={byCat} w={size.w} h={size.h} />
                 <div className="absolute inset-y-0 right-0 z-20 flex w-[58%] flex-col justify-center py-3">
                   {byCat.map((c) => (
-                    <button key={c.id} type="button" onClick={() => catDetails(c)} className="flex min-h-[48px] w-full min-w-0 items-center justify-between gap-2 border-b border-border/60 px-1.5 text-left last:border-0">
+                    <Button variant="ghost" key={c.id} type="button" onClick={() => catDetails(c)} className="flex h-[68px] w-full min-w-0 flex-col items-start justify-center gap-1 whitespace-normal rounded-none border-b border-border/60 px-1.5 text-left last:border-0">
                       <span className="flex min-w-0 items-center gap-1.5">
                         <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: c.color }} />
                         <span className="truncate text-xs font-semibold">{c.icon ? `${c.icon} ` : ""}{c.name}</span>
                       </span>
-                      <span className="shrink-0 text-right text-[11px] tabular-nums">
-                        <span className="block font-semibold">{brl(c.value)}</span>
+                      <span className="w-full min-w-0 text-right text-[11px] tabular-nums">
+                        <FitAmount className="dashboard-amount" text={brl(c.value)} />
                         <span className="text-muted-foreground">{m.expense ? ((c.value / m.expense) * 100).toFixed(1) : "0.0"}%</span>
                       </span>
-                    </button>
+                    </Button>
                   ))}
                 </div>
-                <div className="pointer-events-none absolute left-0 top-1/2 z-20 flex w-[40%] -translate-y-1/2 flex-col items-center justify-center">
+                <div className="pointer-events-none absolute bottom-3 left-0 z-20 flex w-[40%] flex-col items-center justify-center px-2">
                   <span className="text-[9px] text-muted-foreground">Total</span>
-                  <span className="font-display text-center text-[10px] font-bold leading-tight">{brl(m.expense)}</span>
+                  <FitAmount className="dashboard-amount text-center" text={brl(m.expense)} />
                 </div>
               </>
             )}
@@ -300,7 +300,7 @@ function Body({ onAddTransaction }: { onAddTransaction: (type: "income" | "expen
                   <Button variant="ghost" aria-pressed={mk === k} onClick={() => selectMonth(k, true)} className="history-month-toggle flex h-auto w-full justify-start whitespace-normal gap-3 rounded-2xl px-3 py-2 text-left">
                     <Wallet className="h-4 w-4 shrink-0" />
                     <div className="min-w-0 flex-1"><p className="text-sm font-medium">{fullMonth(k)}</p><p className="text-[10px] text-muted-foreground">{list.length} transações</p></div>
-                    <div className="shrink-0 text-right"><p className="history-month-balance whitespace-nowrap text-sm tabular-nums">{b >= 0 ? "+" : "-"}{brl(Math.abs(b))}</p><p className="text-[10px] text-muted-foreground">saldo</p></div>
+                    <div className="history-month-amount min-w-0 text-right"><p className="history-month-balance dashboard-amount tabular-nums"><FitAmount text={`${b >= 0 ? "+" : "-"}${brl(Math.abs(b))}`} /></p><p className="text-[10px] text-muted-foreground">saldo</p></div>
                     <ArrowUpRight className="h-4 w-4 shrink-0" />
                   </Button>
                 </div>

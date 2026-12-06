@@ -298,7 +298,15 @@ button, a, input, select, [tabindex="0"] { -webkit-tap-highlight-color: transpar
 .button-metal { background-image: var(--material-metal); box-shadow: var(--button-shadow); }
 .button-metal:hover { box-shadow: var(--button-shadow), 0 0 16px color-mix(in oklab, var(--primary) 16%, transparent); }
 .dashboard-composition { max-width: 920px; }
-.dashboard-composition { --dashboard-gap: 8px; }
+.dashboard-composition { --dashboard-gap: 8px; --dashboard-amount-size: 1.5rem; }
+.dashboard-amount, .share-row-value, .metric-pair > button > p {
+  font-size: var(--dashboard-amount-size);
+  font-family: var(--font-display);
+  font-weight: 750;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
 .dashboard-composition > :not(:last-child) { margin-block-end: var(--dashboard-gap); }
 .balance-panel { display: grid; grid-template-columns: auto minmax(0,1fr) minmax(0,1fr); padding: 10px 12px; gap: 8px; background: var(--material-balance); box-shadow: var(--surface-shadow); }
 .balance-value { min-width: 0; width: 100%; white-space: nowrap; text-align: right; }
@@ -348,7 +356,7 @@ button, a, input, select, [tabindex="0"] { -webkit-tap-highlight-color: transpar
 .income-share h2, .history-section h2 { font-family: var(--font-display); font-size: 1.3rem; }
 .category-share-row { padding: 6px 10px; border-color: color-mix(in oklab, var(--category-color) 65%, var(--border)); background: linear-gradient(115deg, color-mix(in oklab, var(--category-color) 6%, var(--surface)), var(--surface)); box-shadow: inset 3px 0 var(--category-color), 0 0 8px color-mix(in oklab, var(--category-color) 9%, transparent); }
 .share-row-copy { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 8px; }
-.share-row-value { white-space: nowrap; font-size: 1.2rem; font-weight: 700; }
+.share-row-value { white-space: nowrap; }
 .category-share-row:hover { background: color-mix(in oklab, var(--category-color) 10%, var(--surface)); color: var(--foreground); }
 .balance-panel:hover, .metric-income:hover, .metric-expense:hover { color: var(--foreground); }
 .category-percent { color: var(--category-color); }
@@ -377,6 +385,7 @@ button, a, input, select, [tabindex="0"] { -webkit-tap-highlight-color: transpar
 @keyframes art-reveal { from { transform: scale(1.06); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @media (min-width: 1100px) { .dashboard-charts { grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); } .donut-panel { min-height: 400px; } .dashboard-composition { padding-top: 8px; } }
 @media (max-width: 767px) {
+  .dashboard-composition { --dashboard-amount-size: 1.65rem; }
   .workspace-header { gap: 8px; }
   .header-actions { max-width: 100%; }
   .login-art { object-position: 67% center; opacity: .55; }
@@ -391,7 +400,13 @@ button, a, input, select, [tabindex="0"] { -webkit-tap-highlight-color: transpar
   .dashboard-charts { gap: 10px; }
   .premium-details { border-radius: 8px; }
 }
-@media (max-width: 480px) { .share-row-copy { grid-template-columns: minmax(0,1fr); } .share-row-value { justify-self: end; } }
+@media (max-width: 480px) {
+  .share-row-copy { grid-template-columns: minmax(0,1fr); }
+  .share-row-value { justify-self: end; }
+  .history-month-toggle { display: grid; grid-template-columns: auto minmax(0,1fr) auto; }
+  .history-month-amount { grid-column: 2; grid-row: 2; min-width: 0; width: 100%; }
+  .history-month-toggle > svg:last-child { grid-column: 3; grid-row: 1 / 3; }
+}
 @media (max-width: 340px) { .category-tile { gap: 6px; padding: 8px; } }
 @media (prefers-reduced-motion: reduce) { .cinematic-scene > div { transform: none; } .cinematic-reveal { opacity: 1; transform: none; } .premium-button:hover, .category-tile:hover, .nav-link:hover { transform: none; } }
 @media (prefers-reduced-motion: reduce) {
